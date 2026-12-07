@@ -10,14 +10,14 @@ export default defineConfig({
     cjsCssPlugin({
         serverPort: 4444,
         projectId: 'cjs-imo',
-        entryPoints: ['src/index.ts', 'src/const.ts', 'src/imo-ui.ts'],
+        input: ['src/index.ts', 'src/const.ts', 'src/imo-ui.ts'],
         assetFileNames: 'assets/[name][extname]',
     }, {
         importMapTimeout: 200,
     }),
     viteTest(),
     viteIife({
-        entryPoints: 'src/imo/imo.ts',
+        input: 'src/imo/imo.ts',
     }),
     ],
     build: {
