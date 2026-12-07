@@ -2,7 +2,7 @@ import { build, createLogger, type ConfigEnv, type LogLevel, type Plugin } from 
 import type { RolldownOutput } from "rolldown";
 
 export type ViteIifeOptions = {
-    entryPoints: string | string[];
+    input: string | string[];
 }
 
 const logger = createLogger('info', {
@@ -24,7 +24,7 @@ export function viteIife(options: ViteIifeOptions): Plugin {
             viteEnv = env;
         },
         async generateBundle() {
-            log('info', `Starting Vite IIFE build for entry points: ${Array.isArray(options.entryPoints) ? options.entryPoints.join(', ') : options.entryPoints}`);
+            log('info', `Starting Vite IIFE build for input: ${Array.isArray(options.input) ? options.input.join(', ') : options.input}`);
             result = await build({
                 configFile: false,
                 logLevel: 'silent',
@@ -32,7 +32,7 @@ export function viteIife(options: ViteIifeOptions): Plugin {
                     minify: viteEnv.command === 'build',
                     target: 'esnext',
                     rollupOptions: {
-                        input: options.entryPoints,
+                        input: options.input,
                         output: {
                             format: 'iife',
                             entryFileNames: '[name].min.js',
